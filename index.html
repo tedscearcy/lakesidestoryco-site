@@ -50,6 +50,15 @@ dt{font-family:Lora,serif;font-weight:600;font-size:1.1rem;margin-top:18px}
 dd{margin:4px 0 0;color:var(--muted)}
 footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
 footer a{color:var(--lake)}
+.guide{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;max-width:560px}
+.guide label{display:block;font-weight:600;margin-bottom:8px}
+.guide .row{display:flex;flex-wrap:wrap;gap:10px}
+.guide input{flex:1 1 220px;padding:13px 14px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1.05rem}
+.guide button{border:0;cursor:pointer;font-family:inherit}
+.guide .done{margin:0}
+.guide .done a{color:var(--lake);font-weight:600}
+.alt-link{margin-top:14px}
+.alt-link a{color:var(--lake);font-weight:600}
 </style>
 </head>
 <body>
@@ -60,11 +69,29 @@ footer a{color:var(--lake)}
   <h1>Give Dad his story.</h1>
   <p class="tag">He tells it. We write it. Your family keeps it.</p>
   <p class="lead">The deer camp stories, the first car, how he met Mom. Most families mean to write them down, and almost nobody does. Lakeside Story Co. turns them into a real, printed book, written in his own words.</p>
-  <div class="btns">
-    <a class="btn btn-main" href="https://docs.google.com/forms/d/e/1FAIpQLSeN8nNmwuoIv4jKmRJuPRS1T0pCrIwJ3_UrhXO7kv2v0BNonQ/viewform">Get the free guide: 52 questions to ask</a>
-    <a class="btn btn-alt" href="https://docs.google.com/forms/d/e/1FAIpQLSeN8nNmwuoIv4jKmRJuPRS1T0pCrIwJ3_UrhXO7kv2v0BNonQ/viewform">Start a book</a>
-  </div>
+  <form class="guide" id="guide" action="https://docs.google.com/forms/d/e/1FAIpQLSeN8nNmwuoIv4jKmRJuPRS1T0pCrIwJ3_UrhXO7kv2v0BNonQ/formResponse" method="POST" target="guide-sink">
+    <label for="guide-email">Get the free guide: 52 questions to ask your parents</label>
+    <div class="row">
+      <input id="guide-email" name="entry.1372501625" type="email" required autocomplete="email" placeholder="Your email">
+      <input type="hidden" name="entry.679408625" value="Guide request (website)">
+      <input type="hidden" name="entry.666321945" value="Just the free guide">
+      <input type="hidden" name="pageHistory" value="0">
+      <button class="btn btn-main" type="submit">Send me the guide</button>
+    </div>
+    <p class="small" style="margin:10px 0 0">Free, printable, large type. No newsletter.</p>
+  </form>
+  <iframe name="guide-sink" title="" hidden style="display:none"></iframe>
+  <p class="alt-link">Ready to talk about a book? <a href="https://docs.google.com/forms/d/e/1FAIpQLSeN8nNmwuoIv4jKmRJuPRS1T0pCrIwJ3_UrhXO7kv2v0BNonQ/viewform">Start a book</a></p>
 </div>
+<script>
+document.getElementById('guide').addEventListener('submit', function () {
+  var f = this;
+  setTimeout(function () {
+    f.innerHTML = '<p class="done"><b>Thank you.</b> Here is your guide: <a href="https://drive.google.com/file/d/1toVcF4vd9EqBte8Kc7R-N4EVrcX0ABuu/view?usp=drivesdk">52 Questions to Ask Your Parents (PDF)</a></p>' +
+      '<p class="done small" style="margin-top:8px">Want to see what one of our books reads like? <a href="https://drive.google.com/file/d/14z0CbAPRZ1JuVujq85un7XrswU1WDd_J/view?usp=drivesdk">Read a sample chapter</a></p>';
+  }, 400);
+});
+</script>
 
 <section><div class="wrap">
   <h2>How it works</h2>
