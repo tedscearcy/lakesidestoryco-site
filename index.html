@@ -156,5 +156,24 @@ document.getElementById('guide').addEventListener('submit', function () {
 </main>
 
 <footer><div class="wrap">Lakeside Story Co. · <a href="mailto:hello@lakesidestoryco.com">hello@lakesidestoryco.com</a></div></footer>
+<script>
+/* Creator referral (12/6): lakesidestoryco.com/?ref=<handle> is remembered for 90 days and fills the form's
+   optional "How did you find us?" question (entry.1092594036) on the guide box and every "Start a book" link. */
+(function () {
+  var KEY = "lsc_ref", FIELD = "entry.1092594036", ref = null;
+  try {
+    var m = (new URLSearchParams(location.search).get("ref") || "").replace(/[^A-Za-z0-9._-]/g, "").slice(0, 40);
+    if (m) localStorage.setItem(KEY, JSON.stringify({ r: m, t: Date.now() }));
+    var s = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (s && Date.now() - s.t < 90 * 864e5) ref = s.r;
+  } catch (e) {}
+  if (!ref) return;
+  var val = "ref: " + ref, g = document.getElementById("guide");
+  if (g) { var i = document.createElement("input"); i.type = "hidden"; i.name = FIELD; i.value = val; g.appendChild(i); }
+  document.querySelectorAll('a[href*="/viewform"]').forEach(function (a) {
+    a.href = a.href.split("?")[0] + "?usp=pp_url&" + FIELD + "=" + encodeURIComponent(val);
+  });
+})();
+</script>
 </body>
 </html>
