@@ -86,7 +86,7 @@ footer a{color:var(--lake)}
       <input type="hidden" name="pageHistory" value="0">
       <button class="btn btn-main" type="submit">Send me the 52 questions</button>
     </div>
-    <p class="small" style="margin:10px 0 0">Answer them yourself, or ask Mom and Dad. Printable, large type. No newsletter.</p>
+    <p class="small" style="margin:10px 0 0">Answer them yourself, or ask Mom and Dad. Printable, large type. You'll also get Sunday Memories, one short email a week of stories worth remembering. Unsubscribe anytime.</p>
   </form>
   <iframe name="guide-sink" title="" hidden style="display:none"></iframe>
   <p class="small doors"><a href="#how">I want to tell my stories</a> &nbsp;·&nbsp; <a href="#gift">I'm giving this to Mom or Dad</a></p>
@@ -95,8 +95,16 @@ footer a{color:var(--lake)}
 <script>
 document.getElementById('guide').addEventListener('submit', function () {
   var f = this;
+  /* Also subscribe to Sunday Memories in Kit (form 10350394, double opt-in). The Google Form
+     above stays as the backup record and keeps the ref tracking. */
+  try {
+    var kd = new FormData();
+    kd.append('email_address', document.getElementById('guide-email').value);
+    fetch('https://app.kit.com/forms/10350394/subscriptions', { method: 'POST', body: kd, mode: 'no-cors' });
+  } catch (e) {}
   setTimeout(function () {
     f.innerHTML = '<p class="done"><b>Thank you.</b> Here is your guide: <a href="https://drive.google.com/file/d/1toVcF4vd9EqBte8Kc7R-N4EVrcX0ABuu/view?usp=drivesdk">52 Questions to Ask Your Parents (PDF)</a></p>' +
+      '<p class="done small" style="margin-top:8px">Check your inbox for one email from us to confirm Sunday Memories.</p>' +
       '<p class="done small" style="margin-top:8px">Want to see what one of our books reads like? <a href="https://drive.google.com/file/d/14z0CbAPRZ1JuVujq85un7XrswU1WDd_J/view?usp=drivesdk">Read a sample chapter</a></p>';
   }, 400);
 });
