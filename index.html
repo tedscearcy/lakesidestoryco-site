@@ -67,6 +67,11 @@ footer a{color:var(--lake)}
 .guide .done a{color:var(--lake);font-weight:600}
 .alt-link{margin-top:14px}
 .alt-link a{color:var(--lake);font-weight:600}
+.who{display:grid;gap:20px;align-items:start}
+@media(min-width:620px){.who{grid-template-columns:180px 1fr}}
+.photo{width:180px;height:180px;border-radius:10px;object-fit:cover;background:var(--card);border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:.95rem;padding:10px}
+.first{background:var(--card);border:2px solid var(--lake);border-radius:12px;padding:24px;margin-bottom:20px}
+.first h3{font-size:1.35rem}
 </style>
 </head>
 <body>
@@ -90,7 +95,7 @@ footer a{color:var(--lake)}
   </form>
   <iframe name="guide-sink" title="" hidden style="display:none"></iframe>
   <p class="small doors"><a href="#how">I want to tell my stories</a> &nbsp;·&nbsp; <a href="#gift">I'm giving this to Mom or Dad</a></p>
-  <p class="alt-link">Ready to talk about a book? <a href="https://docs.google.com/forms/d/e/1FAIpQLSeN8nNmwuoIv4jKmRJuPRS1T0pCrIwJ3_UrhXO7kv2v0BNonQ/viewform">Start a book</a></p>
+  <p class="alt-link">Want to try it first? <a href="/first-chapter/">One finished chapter, $99</a></p>
 </div>
 <script>
 document.getElementById('guide').addEventListener('submit', function () {
@@ -135,11 +140,17 @@ document.getElementById('guide').addEventListener('submit', function () {
 
 <section><div class="wrap">
   <h2>Who writes your book</h2>
-  <p>Lakeside Story Co. is Ted Scearcy, a writer in Minnesota. I've written and published several books under pen names, both nonfiction and novels. Every family book gets the same care those did: an outline first, then each chapter drafted from your own words and edited by hand, by me, before you see it. You can write to me anytime at <a href="mailto:hello@lakesidestoryco.com">hello@lakesidestoryco.com</a>.</p>
+  <div class="who"><!--PHOTO--><div class="photo">Ted's photo goes here</div><!--/PHOTO-->
+  <p>Lakeside Story Co. is Ted Scearcy, a writer in Minnesota. I've written and published several books under pen names, both nonfiction and novels. Every family book gets the same care those did: an outline first, then each chapter drafted from your own words and edited by hand, by me, before you see it. You can write to me anytime at <a href="mailto:hello@lakesidestoryco.com">hello@lakesidestoryco.com</a>.</p></div>
 </div></section>
 
 <section><div class="wrap">
   <h2>Prices</h2>
+  <div class="first"><h3>Start with one chapter</h3>
+    <p>Pick one story. You tell it, we write it, and you see what your book would read like. If you don't like it, you get your money back. If you go on to a book, the $99 comes off the price.</p>
+    <div class="price">$99</div>
+    <div class="btns" style="margin-top:14px"><a class="btn btn-main" href="/first-chapter/">See how it works</a></div>
+  </div>
   <p class="small">Founding prices for our first families, who give us a short testimonial in return.</p>
   <div class="tiers">
     <div class="tier"><h3>Family Memoir</h3><p>Your life stories, in your voice, from weekly voice memos. 15 to 20 chapters, five printed hardcovers included.</p><div class="price">$1,750<span class="regnote">regular price $3,500 after our founding families</span></div></div>
@@ -148,6 +159,7 @@ document.getElementById('guide').addEventListener('submit', function () {
   </div>
   <p class="small" style="margin-top:16px">Half down to start, half before printing.</p>
   <p class="promise"><b>Our promise:</b> if a chapter doesn't sound like you, we rewrite it free, as many times as it takes, until it does. Nothing goes to print until you're happy with every chapter.</p>
+  <p class="promise"><b>Your deposit is safe:</b> if you don't like the first chapter, tell us and we send the whole deposit back.</p>
 </div></section>
 
 <section><div class="wrap">
@@ -167,6 +179,10 @@ document.getElementById('guide').addEventListener('submit', function () {
     <dd>The questions are small and specific on purpose. Most people who "don't have stories" talk for twenty minutes about their first truck.</dd>
     <dt>What if a chapter doesn't sound like me?</dt>
     <dd>We rewrite it, free, as many times as it takes. That's our promise on every book. You mark what's off, and we keep going until it sounds like you telling the story.</dd>
+    <dt>What if Mom or Dad stops partway, or passes away?</dt>
+    <dd>It's your choice. We finish a shorter book from the stories already recorded, or we stop there. If we stop, you pay $100 for each finished chapter, you keep those chapters, and we send back the rest of what you've paid. You'll never owe more than you've already paid.</dd>
+    <dt>Can I get my money back?</dt>
+    <dd>Yes. If you don't like the first chapter, we return your whole deposit. After that, you can stop whenever you like and pay only for the chapters we've finished.</dd>
     <dt>Who owns the book?</dt>
     <dd>Your family does: all of it, including the copyright, once it's paid in full.</dd>
     <dt>How long does it take?</dt>
