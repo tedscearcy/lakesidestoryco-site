@@ -72,6 +72,7 @@ footer a{color:var(--lake)}
 .photo{width:180px;height:180px;border-radius:10px;object-fit:cover;background:var(--card);border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:.95rem;padding:10px}
 .first{background:var(--card);border:2px solid var(--lake);border-radius:12px;padding:24px;margin-bottom:20px}
 .first h3{font-size:1.35rem}
+#chapter input,#chapter textarea{display:block;width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1.05rem;margin-bottom:16px}
 </style>
 </head>
 <body>
@@ -81,7 +82,7 @@ footer a{color:var(--lake)}
   <h1>Everyone in your family knows that story. Is it written down?</h1>
   <p class="tag">Tell it once, into your phone. We'll write it into a finished chapter.</p>
   <p class="lead">One story, one chapter, $99. If you don't like it, you get your money back.</p>
-  <div class="btns"><a class="btn btn-main" data-pay href="STRIPE_FIRST_CHAPTER">Get my chapter for $99</a></div>
+  <div class="btns"><a class="btn btn-main" href="#start">Start my $99 chapter</a></div>
 </div>
 
 <section><div class="wrap">
@@ -98,7 +99,7 @@ footer a{color:var(--lake)}
 <section><div class="wrap">
   <h2>How it works</h2>
   <ol class="steps">
-    <li><b>1. Pick the story.</b>After you order, we email you a few questions to get it started.</li>
+    <li><b>1. Pick the story.</b>Fill in the short form below. We email you within a day with how to pay and a few questions to get the story started.</li>
     <li><b>2. Tell it out loud.</b>You, or Mom or Dad, record a voice memo and email it to us. Ten minutes is plenty.</li>
     <li><b>3. We write it.</b>Within two weeks you get a finished chapter, about 1,500 to 2,000 words, as a PDF you can print and share.</li>
     <li><b>4. You mark what's off.</b>We fix it, free, until it sounds like the person who told it.</li>
@@ -114,14 +115,31 @@ footer a{color:var(--lake)}
 
 <section><div class="wrap">
   <h2>Who writes it</h2>
-  <div class="who"><!--PHOTO--><div class="photo">Ted's photo goes here</div><!--/PHOTO-->
-  <p>I'm Ted Scearcy, a writer in Minnesota. I've written and published several books under pen names. AI helps me draft from your recording, then I edit every line by hand before you see it. Nothing is invented. If a detail is missing, I ask you.</p></div>
+  <div><p>I'm Ted Scearcy, a writer in Minnesota. I've written and published several books under pen names. AI helps me draft from your recording, then I edit every line by hand before you see it. Nothing is invented. If a detail is missing, I ask you.</p></div>
 </div></section>
 
 <section><div class="wrap">
   <h2>If you want the whole book</h2>
   <p>A Family Memoir is 15 to 20 chapters like this one, printed as five hardcovers. It's $1,750 for our founding families. Your $99 comes off that price if you start within 90 days, and your chapter goes in the book.</p>
   <p class="small">If one story is all you want, that is fine too.</p>
+</div></section>
+
+<section id="start"><div class="wrap">
+  <h2>Start your chapter</h2>
+  <p>No payment now. We email you within a day with how to pay the $99 and a few questions to get the story started.</p>
+  <form class="guide" id="chapter" action="https://docs.google.com/forms/d/e/1FAIpQLSeN8nNmwuoIv4jKmRJuPRS1T0pCrIwJ3_UrhXO7kv2v0BNonQ/formResponse" method="POST" target="chapter-sink">
+    <label for="c-name">Your name</label>
+    <input id="c-name" name="entry.679408625" type="text" required autocomplete="name">
+    <label for="c-email">Your email</label>
+    <input id="c-email" name="entry.1372501625" type="email" required autocomplete="email">
+    <label for="c-story">Which story? A line or two is plenty.</label>
+    <textarea id="c-story" name="entry.1882444252" rows="3"></textarea>
+    <input type="hidden" name="entry.666321945" value="The guide, and I'd like to talk about a book">
+    <input type="hidden" name="entry.1355802669" value="First chapter page ($99)">
+    <input type="hidden" name="pageHistory" value="0,1">
+    <button class="btn btn-main" type="submit">Start my $99 chapter</button>
+  </form>
+  <iframe name="chapter-sink" title="" hidden style="display:none"></iframe>
 </div></section>
 
 <section><div class="wrap">
@@ -136,14 +154,25 @@ footer a{color:var(--lake)}
     <dt>Is it private?</dt>
     <dd>Yes. We never use your family's name or story without written permission, and we delete the recording 90 days after you get your chapter unless you ask us to keep it.</dd>
   </dl>
-  <div class="btns"><a class="btn btn-main" data-pay href="STRIPE_FIRST_CHAPTER">Get my chapter for $99</a></div>
+  <div class="btns"><a class="btn btn-main" href="#start">Start my $99 chapter</a></div>
 </div></section>
 </main>
 <footer><div class="wrap">Lakeside Story Co. · <a href="mailto:hello@lakesidestoryco.com">hello@lakesidestoryco.com</a> · <a href="/">Home</a></div></footer>
 <script>
-(function(){try{var m=(new URLSearchParams(location.search).get("ref")||"").replace(/[^A-Za-z0-9._-]/g,"").slice(0,40);
-if(m)localStorage.setItem("lsc_ref",JSON.stringify({r:m,t:Date.now()}));
-var s=JSON.parse(localStorage.getItem("lsc_ref")||"null");if(s&&s.r)document.querySelectorAll("a[data-pay]").forEach(function(a){if(a.href.indexOf("buy.stripe.com")>0)a.href+="?client_reference_id="+encodeURIComponent(s.r.replace(/\./g,"_"));});}catch(e){}})();
+/* ?ref= tag (same key as the home page), sent with the order so an ad or comment gets the credit */
+(function () {
+  var f = document.getElementById("chapter"), ref = null;
+  try {
+    var m = (new URLSearchParams(location.search).get("ref") || "").replace(/[^A-Za-z0-9._-]/g, "").slice(0, 40);
+    if (m) localStorage.setItem("lsc_ref", JSON.stringify({ r: m, t: Date.now() }));
+    var s = JSON.parse(localStorage.getItem("lsc_ref") || "null");
+    if (s && Date.now() - s.t < 90 * 864e5) ref = s.r;
+  } catch (e) {}
+  if (ref) { var i = document.createElement("input"); i.type = "hidden"; i.name = "entry.1092594036"; i.value = "ref: " + ref; f.appendChild(i); }
+  f.addEventListener("submit", function () {
+    setTimeout(function () { f.innerHTML = "<p class=\"done\"><b>Thank you.</b> Ted will email you within a day with how to pay and a few questions about your story.</p>"; }, 400);
+  });
+})();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "29f20d3ca8fd4f45b276a0f8217f413b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
